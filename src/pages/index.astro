@@ -1,0 +1,104 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Button from "../components/Button.astro";
+import CoreValueCard from "../components/CoreValueCard.astro";
+import PracticeAreaCard from "../components/PracticeAreaCard.astro";
+import IsometricIllustration from "../components/IsometricIllustration.astro";
+import { practiceAreas } from "../data/practiceAreas";
+
+const coreValues = [
+  {
+    icon: "lucide:shield-check",
+    title: "Integritas",
+    description:
+      "Setiap nasihat dan tindakan hukum kami berlandaskan kejujuran, etika profesi, dan kepentingan terbaik klien.",
+  },
+  {
+    icon: "lucide:graduation-cap",
+    title: "Keahlian Profesional",
+    description:
+      "Tim pengacara berpengalaman dengan spesialisasi lintas bidang hukum untuk menghadirkan solusi yang tepat dan terukur.",
+  },
+  {
+    icon: "lucide:rocket",
+    title: "Inovasi Berbasis Teknologi",
+    description:
+      "Mengintegrasikan teknologi modern dalam proses kerja untuk memberikan layanan hukum yang lebih cepat, transparan, dan adaptif.",
+  },
+];
+---
+
+<MainLayout
+  title="Beranda"
+  description="Vwritas Law Firm — Menavigasi kompleksitas hukum dengan keahlian dan kepercayaan untuk klien korporasi maupun perorangan."
+>
+  <section class="overflow-hidden bg-gradient-to-b from-brand-indigo-50/60 to-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-brand-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-indigo-600">
+          Firma Hukum Terpercaya
+        </span>
+        <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          Menavigasi Kompleksitas Hukum dengan
+          <span class="text-gradient-brand">Keahlian dan Kepercayaan</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-500">
+          Kami berkomitmen memberikan perlindungan hukum strategis dan solusi bisnis yang inovatif
+          untuk klien korporasi maupun perorangan, didukung oleh tim pengacara berpengalaman dan
+          berintegritas tinggi.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <Button href="/contact" size="lg">Konsultasi Gratis</Button>
+          <Button href="/practice-areas" variant="outline" size="lg">Pelajari Layanan Kami</Button>
+        </div>
+      </div>
+      <IsometricIllustration />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Nilai Inti Kami</h2>
+      <p class="mt-4 text-slate-500">
+        Tiga prinsip yang menjadi fondasi setiap layanan hukum yang kami berikan.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      {coreValues.map((value) => <CoreValueCard {...value} />)}
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Bidang Hukum Unggulan</h2>
+          <p class="mt-3 max-w-xl text-slate-500">
+            Layanan hukum komprehensif yang dirancang untuk kebutuhan bisnis dan personal Anda.
+          </p>
+        </div>
+        <Button href="/practice-areas" variant="ghost">Lihat Semua Layanan</Button>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {practiceAreas.map((area) => <PracticeAreaCard area={area} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="overflow-hidden rounded-3xl bg-gradient-brand px-8 py-16 text-center shadow-glow-violet sm:px-16">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Siap Mendapatkan Kepastian Hukum?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-indigo-100">
+        Jadwalkan konsultasi dengan tim pengacara kami dan temukan solusi hukum yang tepat untuk
+        kebutuhan Anda.
+      </p>
+      <div class="mt-8">
+        <Button href="/contact" variant="outline" size="lg" class="!border-white !text-white hover:!bg-white/10">
+          Hubungi Kami Sekarang
+        </Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,49 @@
+---
+import { practiceAreas } from "../data/practiceAreas";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-100 bg-slate-50">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <a href="/" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow-soft">
+          V
+        </span>
+        Vwritas Law Firm
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
+        Mitra hukum strategis untuk klien korporasi maupun perorangan, mengintegrasikan keadilan
+        tradisional dengan pendekatan modern berbasis teknologi.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold text-slate-900">Tautan</h3>
+      <ul class="mt-4 space-y-2 text-sm text-slate-500">
+        <li><a href="/about" class="hover:text-brand-indigo-600">Tentang Kami</a></li>
+        <li><a href="/practice-areas" class="hover:text-brand-indigo-600">Bidang Hukum</a></li>
+        <li><a href="/team" class="hover:text-brand-indigo-600">Tim Pengacara</a></li>
+        <li><a href="/contact" class="hover:text-brand-indigo-600">Kontak</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-bold text-slate-900">Bidang Hukum</h3>
+      <ul class="mt-4 space-y-2 text-sm text-slate-500">
+        {practiceAreas.map((area) => (
+          <li>
+            <a href={`/practice-areas#${area.slug}`} class="hover:text-brand-indigo-600">{area.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-200 px-6 py-6">
+    <p class="mx-auto max-w-6xl text-xs text-slate-400">
+      &copy; {year} made in kelompok 2.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,84 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { Icon } from "astro-icon/components";
+
+const mapsUrl = "https://maps.app.goo.gl/m8eKEbJW3gEuWKNt7?g_st=ac";
+
+const contactDetails = [
+  {
+    icon: "lucide:map-pin",
+    label: "Alamat",
+    value: "Cipadung Kulon, Kec. Panyileukan, Kota Bandung, Jawa Barat",
+  },
+  {
+    icon: "lucide:mail",
+    label: "Email",
+    value: "info@vwritaslawfirm.com",
+  },
+  {
+    icon: "lucide:phone",
+    label: "Telepon",
+    value: "(022) 1234-5678",
+  },
+  {
+    icon: "lucide:clock",
+    label: "Jam Operasional",
+    value: "Senin – Jumat, 09.00 – 17.00 WIB",
+  },
+];
+---
+
+<MainLayout
+  title="Kontak"
+  description="Hubungi Vwritas Law Firm untuk konsultasi hukum. Kunjungi kantor kami di Cipadung Kulon, Kota Bandung, atau kirim pesan melalui formulir kontak."
+>
+  <section class="bg-gradient-to-b from-brand-indigo-50/60 to-white py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="inline-flex items-center rounded-full bg-brand-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-indigo-600">
+        Hubungi Kami
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Mari Diskusikan Kebutuhan Hukum Anda
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-slate-500">
+        Tim kami siap merespons dan membantu menemukan solusi hukum yang tepat untuk Anda.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">Informasi Kontak</h2>
+        <div class="mt-8 space-y-6">
+          {contactDetails.map((detail) => (
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow-indigo">
+                <Icon name={detail.icon} class="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">{detail.label}</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-500">{detail.value}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center gap-2 rounded-full border border-brand-indigo-500/30 px-5 py-2.5 text-sm font-semibold text-brand-indigo-600 transition-colors hover:bg-brand-indigo-50"
+        >
+          <Icon name="lucide:map" class="h-4 w-4" aria-hidden="true" />
+          Lihat di Google Maps
+        </a>
+      </div>
+
+      <div class="lg:col-span-3">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</MainLayout>

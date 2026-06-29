@@ -1,0 +1,31 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import TeamMemberCard from "../components/TeamMemberCard.astro";
+import { team } from "../data/team";
+---
+
+<MainLayout
+  title="Tim Pengacara"
+  description="Kenali tim pengacara berpengalaman Vwritas Law Firm yang mendampingi klien korporasi dan perorangan dengan keahlian dan integritas tinggi."
+>
+  <section class="bg-gradient-to-b from-brand-indigo-50/60 to-white py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="inline-flex items-center rounded-full bg-brand-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-indigo-600">
+        Tim Kami
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Pengacara Berpengalaman, Berintegritas Tinggi
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-slate-500">
+        Didukung oleh para profesional dengan spesialisasi lintas bidang hukum untuk memberikan
+        pendampingan yang strategis dan tepat sasaran.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <div class="grid gap-8 sm:grid-cols-2">
+      {team.map((member) => <TeamMemberCard member={member} />)}
+    </div>
+  </section>
+</MainLayout>

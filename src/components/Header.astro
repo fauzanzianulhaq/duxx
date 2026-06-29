@@ -1,0 +1,78 @@
+---
+import Button from "./Button.astro";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "Tentang Kami" },
+  { href: "/practice-areas", label: "Bidang Hukum" },
+  { href: "/team", label: "Tim Pengacara" },
+  { href: "/contact", label: "Kontak" },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+  <input type="checkbox" id="nav-toggle" class="peer hidden" aria-hidden="true" />
+
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="/" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow-soft">
+        V
+      </span>
+      Vwritas Law Firm
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navigasi utama">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`text-sm font-semibold transition-colors hover:text-brand-indigo-600 ${
+            isActive(link.href) ? "text-brand-indigo-600" : "text-slate-600"
+          }`}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/contact" size="md">Konsultasi Sekarang</Button>
+    </div>
+
+    <label
+      for="nav-toggle"
+      class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 lg:hidden"
+      aria-label="Buka menu navigasi"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </label>
+  </div>
+
+  <nav
+    class="max-h-0 overflow-hidden border-t border-slate-100 transition-all duration-300 peer-checked:max-h-96 lg:hidden"
+    aria-label="Navigasi mobile"
+  >
+    <div class="flex flex-col gap-1 px-6 py-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`rounded-lg px-3 py-2.5 text-sm font-semibold ${
+            isActive(link.href) ? "bg-brand-indigo-50 text-brand-indigo-600" : "text-slate-600"
+          }`}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <Button href="/contact" size="md" class="mt-2 w-full">Konsultasi Sekarang</Button>
+    </div>
+  </nav>
+</header>

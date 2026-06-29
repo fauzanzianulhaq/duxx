@@ -1,0 +1,33 @@
+---
+type Props = {
+  href: string;
+  variant?: "primary" | "outline" | "ghost";
+  size?: "md" | "lg";
+  class?: string;
+  target?: "_blank";
+};
+
+const { href, variant = "primary", size = "md", class: className, target } = Astro.props;
+
+const sizes = {
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-7 py-3.5 text-base",
+};
+
+const variants = {
+  primary:
+    "bg-gradient-brand text-white shadow-glow-indigo hover:shadow-glow-violet hover:-translate-y-0.5",
+  outline:
+    "border border-brand-indigo-500/30 text-brand-indigo-600 hover:bg-brand-indigo-50 hover:-translate-y-0.5",
+  ghost: "text-brand-indigo-600 hover:bg-brand-indigo-50",
+};
+---
+
+<a
+  href={href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+  class={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-indigo-500 ${sizes[size]} ${variants[variant]} ${className ?? ""}`}
+>
+  <slot />
+</a>

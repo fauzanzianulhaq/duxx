@@ -1,0 +1,49 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PracticeAreaCard from "../components/PracticeAreaCard.astro";
+import Button from "../components/Button.astro";
+import { practiceAreas } from "../data/practiceAreas";
+---
+
+<MainLayout
+  title="Bidang Hukum"
+  description="Bidang hukum unggulan Vwritas Law Firm: Hukum Korporasi & Bisnis, Penyelesaian Sengketa & Litigasi, Hak Kekayaan Intelektual, dan Hukum Ketenagakerjaan."
+>
+  <section class="bg-gradient-to-b from-brand-indigo-50/60 to-white py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="inline-flex items-center rounded-full bg-brand-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-indigo-600">
+        Layanan Kami
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Bidang Hukum Unggulan
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-slate-500">
+        Cakupan praktik hukum yang komprehensif, dirancang untuk mendampingi klien korporasi dan
+        perorangan menghadapi setiap tantangan hukum dengan strategi yang tepat.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {practiceAreas.map((area) => <PracticeAreaCard area={area} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="overflow-hidden rounded-3xl bg-gradient-brand px-8 py-16 text-center shadow-glow-violet sm:px-16">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Butuh Pendampingan Hukum Spesifik?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-indigo-100">
+        Tim kami siap membantu menganalisis kebutuhan hukum Anda dan menyusun strategi penanganan
+        yang paling sesuai.
+      </p>
+      <div class="mt-8">
+        <Button href="/contact" variant="outline" size="lg" class="!border-white !text-white hover:!bg-white/10">
+          Jadwalkan Konsultasi
+        </Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>

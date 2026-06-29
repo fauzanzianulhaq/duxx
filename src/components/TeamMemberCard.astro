@@ -1,0 +1,26 @@
+---
+import type { TeamMember } from "../data/team";
+
+type Props = { member: TeamMember };
+const { member } = Astro.props;
+const photoUrl = `https://picsum.photos/seed/${member.photoSeed}/480/600`;
+---
+
+<article class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-glow-soft transition-shadow hover:shadow-glow-indigo">
+  <div class="aspect-[4/5] w-full overflow-hidden bg-slate-100">
+    <img
+      src={photoUrl}
+      alt={`Foto profesional ${member.name}`}
+      width="480"
+      height="600"
+      loading="lazy"
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="p-7">
+    <h3 class="text-lg font-bold text-slate-900">{member.name}</h3>
+    <p class="mt-1 text-sm font-semibold text-brand-indigo-600">{member.role}</p>
+    <p class="text-xs uppercase tracking-wide text-slate-400">{member.specialization}</p>
+    <p class="mt-4 text-sm leading-relaxed text-slate-500">{member.bio}</p>
+  </div>
+</article>

@@ -1,0 +1,76 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import IsometricIllustration from "../components/IsometricIllustration.astro";
+import { Icon } from "astro-icon/components";
+
+const missionPoints = [
+  "Memberikan layanan hukum berbasis data dan teknologi yang transparan bagi setiap klien.",
+  "Menjunjung tinggi independensi dan etika profesi dalam setiap penanganan perkara.",
+  "Membangun kemitraan jangka panjang melalui solusi hukum yang adaptif terhadap dinamika bisnis global.",
+];
+---
+
+<MainLayout
+  title="Tentang Kami"
+  description="Sejarah, visi, dan misi Vwritas Law Firm dalam mengintegrasikan keadilan tradisional dengan pendekatan hukum modern berbasis teknologi."
+>
+  <section class="bg-gradient-to-b from-brand-indigo-50/60 to-white py-20">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="inline-flex items-center rounded-full bg-brand-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-indigo-600">
+        Tentang Vwritas
+      </span>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Mitra Hukum yang Berdiri di Atas Kepercayaan
+      </h1>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Sejarah Kami</h2>
+        <p class="mt-5 leading-relaxed text-slate-500">
+          Vwritas Law Firm didirikan atas dasar keyakinan bahwa setiap individu maupun entitas
+          bisnis berhak mendapatkan pendampingan hukum yang jujur, kompeten, dan relevan dengan
+          perkembangan zaman. Berawal dari sekelompok pengacara yang memiliki visi yang sama,
+          firma ini bertumbuh dengan menangani beragam perkara korporasi maupun perdata, sembari
+          terus memperkuat kapasitas tim melalui spesialisasi lintas bidang hukum.
+        </p>
+        <p class="mt-4 leading-relaxed text-slate-500">
+          Hingga saat ini, kami terus berkomitmen menghadirkan layanan hukum yang strategis,
+          responsif, dan berorientasi pada hasil terbaik bagi setiap klien yang kami percaya untuk
+          dampingi.
+        </p>
+      </div>
+      <IsometricIllustration />
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20">
+    <div class="mx-auto max-w-4xl px-6 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-glow-indigo mx-auto">
+        <Icon name="lucide:compass" class="h-7 w-7" aria-hidden="true" />
+      </span>
+      <h2 class="mt-6 text-3xl font-extrabold tracking-tight text-slate-900">Visi Kami</h2>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+        "Menjadi firma hukum terdepan yang mengintegrasikan nilai keadilan tradisional dengan
+        pendekatan modern berbasis teknologi, guna memberikan kepastian hukum yang adaptif
+        terhadap dinamika bisnis global."
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">Misi Kami</h2>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      {missionPoints.map((point, index) => (
+        <div class="rounded-3xl border border-slate-100 bg-white p-8 shadow-glow-soft">
+          <span class="text-2xl font-extrabold text-gradient-brand">{`0${index + 1}`}</span>
+          <p class="mt-4 text-sm leading-relaxed text-slate-500">{point}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</MainLayout>
